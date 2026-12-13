@@ -1,4 +1,6 @@
 #include <bits/stdc++.h>
+#define all(name) name.begin(),name.end()
+
 using namespace std;
 
 struct DSU {
@@ -68,3 +70,15 @@ struct DSU {
         return 1;
     }
 };
+
+
+int MST(int n, vector<array<int,3>> &edges) {
+    sort(all(edges));
+
+    int ans = 0;
+    DSU dsu(n);
+    for (auto [w,u,v] : edges) {
+        if (dsu.merge(u, v)) ans += w;
+    }
+    return ans;
+}
